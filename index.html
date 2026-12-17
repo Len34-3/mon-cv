@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CV en ligne professionnel de Léna COT" />
+    <title>Léna COT — CV</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="application/json" id="cv-data">
+      {
+        "identity": {"name":"Léna COT","phone":"06.20.77.30.82","email":"lenacot.pro@gmail.com","linkedin":"http://www.linkedin.com/in/léna-cot-a59776292","location":"Paris et Lyon","photo":"IMG_2856.jpeg"},
+        "navigation":[
+          {"label":"Accueil","target":"accueil"},{"label":"Profil","target":"profil"},{"label":"Expériences","target":"experiences"},{"label":"Formation","target":"formation"},{"label":"Compétences","target":"competences"},{"label":"Engagements","target":"engagements"},{"label":"Langues","target":"langues"},{"label":"Certifications","target":"certifications"},{"label":"Contact","target":"contact"}
+        ],
+        "profile":{"title":"Profil","text":"Étudiante à l’Université Paris-Saclay en management et stratégie à l’international, avec un parcours en relations internationales, sciences politiques et gestion de projets.","locationLabel":"Localisation"},
+        "experiences":{
+          "title":"Expériences professionnelles",
+          "items":[
+            {"organization":"ASSEMBLÉE NATIONALE","role":"Stage","location":"Rhône, 5e circonscription","period":"05/2026-06/2026","details":["Collaboration avec le député dans ses activités parlementaires et en circonscription.","Veille et analyse de textes législatifs : aide à mourir, violences sexuelles, loi agricole et classement de la Sablière à Lyon au patrimoine mondial de l'UNESCO.","Rédaction de notes de synthèse et de courriers.","Organisation de rendez-vous, visites et événements officiels."]},
+            {"organization":"DIRECTION PARTENARIATS ET SPONSORING","role":"Stage","location":"Valence","period":"06/2025-08/2025","details":["Gestion et développement de partenariats culturels et sportifs, prospection, identification de sponsors et suivi des relations partenaires.","Coordination de projets de sponsoring, suivi des engagements contractuels et organisation d’opérations événementielles.","Élaboration de supports de présentation, propositions partenariales et reporting."]},
+            {"organization":"DIRECTION ÉVÉNEMENTS ET ANIMATION","role":"Stage","location":"Lyon","period":"05/2024-06/2024","details":["Gestion et développement de partenariats culturels et sportifs.","Coordination de projets événementiels et de sponsoring : JO 2024, Re Lyon Nous, Fête des Lumières et Fête de la Musique.","Élaboration de supports, propositions partenariales, suivi des actions et reporting."]}
+          ]
+        },
+        "education":{
+          "title":"Formation",
+          "items":[
+            {"school":"Université Paris-Saclay","degree":"Master I, Management et Stratégie à l'international","period":"2026-2028","details":"IA, entrepreneuriat, stratégie des entreprises, éthique et management international."},
+            {"school":"ILERI / CIS Madrid","degree":"Double diplôme, 3e année","honors":"Dean's List","period":"2025-2026","details":"Expertise en relations internationales. Études en religions, études européennes, communication interculturelle et gestion des risques mondiaux dans le domaine de la gestion de projets."},
+            {"school":"ILERI Lyon","degree":"Bachelor en relations internationales et sciences politiques","period":"2023-2026","details":"Relations internationales, géopolitique, macroéconomie, microéconomie, économie internationale et systèmes monétaires."}
+          ]
+        },
+        "skills":{"title":"Compétences","items":["Management de crise","Capacité d'anticipation","Esprit d'équipe et capacité à fédérer","Esprit d'analyse et de synthèse","Calme sous la pression","Analyse statistique (R Commander)","Outils numériques : IA, Pack Office et Canva"]},
+        "engagements":{"title":"Engagements associatifs","items":["Bénévole — Wings of the Ocean et UNOC 3 : sensibilisation à l'usage du plastique et dépollution de la Méditerranée et des plages.","Vice-présidente et chargée de communication — Rotaract (Rotary International), 2024-2025.","Secrétaire — Sourires d'enfants ILERI : organisation du premier gala de charité pour la cause du cancer."]},
+        "languages":{"title":"Langues","items":[{"name":"Français","level":"natif"},{"name":"Anglais","level":"C1"},{"name":"Espagnol","level":"B2"},{"name":"Arabe","level":"A2"}]},
+        "certifications":{"title":"Certifications","items":["Certificat Animation Jeunesse — Ministère de l'Éducation nationale, de l'Enseignement supérieur et de la Recherche.","PSC1 — Prévention et aide civique, Ministère de l'Intérieur."]},
+        "contact":{"title":"Contact","intro":"Pour échanger ou me contacter.","printButton":"Télécharger / Imprimer mon CV en PDF","pdfButton":"Télécharger le CV en PDF"},
+        "translations":{
+          "en":{
+            "navigation":["Home","Profile","Experience","Education","Skills","Engagement","Languages","Certifications","Contact"],
+            "header":{"age":"21 years old","location":"Clamart / Paris","mobility":"International mobility","availability":"Available for an internship from February 2027"},
+            "profile":{"title":"Profile","text":"Student at Paris-Saclay University in international management and strategy, with a background in international relations, political science and project management."},
+            "experiences":{"title":"Professional experience","items":[
+              {"organization":"FRENCH NATIONAL ASSEMBLY","role":"Intern","location":"Rhône, 5th constituency","period":"05/2026-06/2026","details":["Supported the Member of Parliament in parliamentary and constituency activities.","Monitored and analyzed legislative texts: end-of-life legislation, sexual violence, agricultural law and the nomination of Lyon's Sablière as a UNESCO World Heritage site.","Prepared briefing notes and letters.","Organized meetings, visits and official events."]},
+              {"organization":"PARTNERSHIP AND SPONSORSHIP DEPARTMENT","role":"Intern","location":"Valence","period":"06/2025-08/2025","details":["Managed and developed cultural and sports partnerships, prospecting, sponsor identification and partner relationship monitoring.","Coordinated sponsorship projects, monitored contractual commitments and organized event operations.","Created presentation materials, partnership proposals and reports."]},
+              {"organization":"EVENTS AND ANIMATION DEPARTMENT","role":"Intern","location":"Lyon","period":"05/2024-06/2024","details":["Managed and developed cultural and sports partnerships.","Coordinated event and sponsorship projects: 2024 Olympics, Re Lyon Nous, Festival of Lights and Music Festival.","Created materials, partnership proposals, monitored actions and reporting."]}
+            ]},
+            "education":{"title":"Education","items":[
+              {"school":"Paris-Saclay University","degree":"Master I, International Management and Strategy","period":"2026-2028","details":"Artificial intelligence, entrepreneurship, corporate strategy, ethics and international management."},
+              {"school":"ILERI / CIS Madrid","degree":"Double degree, 3rd year","honors":"Dean's List","period":"2025-2026","details":"Expertise in international relations. Studies in religion, European studies, intercultural communication and global risk management in project management."},
+              {"school":"ILERI Lyon","degree":"Bachelor in International Relations and Political Science","period":"2023-2026","details":"International relations, geopolitics, macroeconomics, microeconomics, international economics and monetary systems."}
+            ]},
+            "skills":{"title":"Skills","items":["Crisis management","Anticipation skills","Team spirit and ability to unite","Analysis and synthesis skills","Composure under pressure","Statistical analysis (R Commander)","Digital tools: AI, Microsoft Office and Canva"]},
+            "engagements":{"title":"Associative involvement","items":["Volunteer — Wings of the Ocean and UNOC 3: awareness of plastic use and cleanup of the Mediterranean Sea and beaches.","Vice-president and communications manager — Rotaract (Rotary International), 2024-2025.","Secretary — ILERI Sourires d'enfants: organization of the first charity gala for cancer."]},
+            "languages":{"title":"Languages","items":[{"name":"French","level":"native"},{"name":"English","level":"C1"},{"name":"Spanish","level":"B2"},{"name":"Arabic","level":"A2"}]},
+            "certifications":{"title":"Certifications","items":["Youth Animation Certificate — Ministry of National Education, Higher Education and Research.","PSC1 — Civil prevention and assistance, Ministry of the Interior."]},
+            "contact":{"title":"Contact","intro":"Get in touch.","pdfButton":"Download CV as PDF","printButton":"Download / Print CV as PDF","online":"View my CV online"}
+          }
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

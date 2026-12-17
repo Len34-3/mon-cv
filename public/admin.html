@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administration — CV Léna COT</title>
+  <style>
+    @font-face{font-family:"Inter Variable";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/inter-latin-variable.woff2") format("woff2")}
+    :root{--navy:#24415f;--blue:#477daf;--gold:#d0ad69;--paper:#dceaf7;--ink:#24415f;--line:#c8d9e9}
+    *{box-sizing:border-box} body{margin:0;font-family:"Inter Variable","Inter Variable","Inter",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+    header{background:linear-gradient(105deg,#477daf 0%,#a9c9e8 52%,#ffffff 100%);color:#fff;padding:22px 4vw;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    header h1{font-family:"Inter Variable","Inter",Arial,sans-serif;margin:0;font-size:26px;color:#fff} header p{margin:5px 0 0;color:#fff;font-size:13px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar button,.toolbar label{border:1px solid #8090a3;background:#fff;color:var(--navy);padding:9px 11px;border-radius:3px;font-weight:700;font-size:12px;cursor:pointer}
+    .toolbar input{display:none}.primary{background:var(--gold)!important;color:var(--navy)!important;border-color:var(--gold)!important}
+    main{max-width:1180px;margin:24px auto;padding:0 20px}.notice{padding:12px 15px;background:#ffffff;border-left:4px solid var(--gold);box-shadow:0 0 0 1px var(--line);margin-bottom:18px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px}.panels{min-width:0}
+    .panel{background:#fff;border:1px solid var(--line);margin-bottom:16px;border-radius:4px;overflow:hidden}
+    .panel summary{list-style:none;cursor:pointer;margin:0;padding:14px 18px;background:#ffffff;border-bottom:1px solid var(--line);color:var(--navy);font-family:"Inter Variable","Inter",Arial,sans-serif;font-size:21px;font-weight:700}
+    .panel summary::-webkit-details-marker{display:none}.panel summary::after{content:'+';float:right;font-family:"Inter Variable","Inter",Arial,sans-serif;font-weight:400;color:var(--gold)}
+    .panel[open] summary::after{content:'−'}.panel:not([open]) summary{border-bottom:0}
+    .panel-body{padding:18px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label.field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700}.full{grid-column:1/-1}
+    input,textarea{width:100%;border:1px solid #bcc4cf;border-radius:3px;padding:9px;font:14px "Inter Variable","Inter",Arial,sans-serif;color:var(--ink)}
+    textarea{min-height:90px;resize:vertical}.item{border:1px solid var(--line);padding:14px;margin:12px 0;border-radius:3px;background:#ffffff}
+    .item-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}.item-actions button,.add{border:1px solid #abb4bf;background:#fff;padding:7px 9px;border-radius:3px;cursor:pointer}
+    .item-actions .remove{color:#9b2525}.add{background:var(--navy);color:#fff;border-color:var(--navy);margin-top:10px}
+    .preview-wrap{position:sticky;top:20px;background:#fff;border:1px solid var(--line);padding:10px}.preview-wrap h2{font-family:"Inter Variable","Inter",Arial,sans-serif;margin:8px 5px 12px}
+    iframe{width:100%;height:76vh;border:1px solid var(--line);background:#fff}.photo-row{display:flex;gap:16px;align-items:center}
+    #photoPreview{width:120px;height:120px;object-fit:cover;border-radius:50%;border:1px solid var(--line);background:#eee}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}iframe{height:620px}}
+    @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.field-grid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Administration du CV</h1><p>Brouillon privé dans ce navigateur — aucune modification n’est publiée automatiquement.</p></div>
+    <div class="toolbar">
+      <button id="resetDraft" type="button">Restaurer les données du CV</button>
+      <button id="exportJson" type="button">Exporter JSON</button>
+      <label for="importJson">Importer JSON</label><input id="importJson" type="file" accept="application/json">
+      <button id="previewBtn" type="button">Actualiser l’aperçu</button>
+      <button id="publishBtn" class="primary" type="button">Publier / Télécharger index.html</button>
+    </div>
+  </header>
+  <main>
+    <div id="notice" class="notice" hidden></div>
+    <div class="layout">
+      <div class="panels" id="panels">
+        <details class="panel"><summary>Identité et coordonnées</summary><div class="panel-body"><div class="field-grid" id="identityFields"></div></div></details>
+        <details class="panel"><summary>Profil</summary><div class="panel-body"><div id="profileFields"></div></div></details>
+        <details class="panel"><summary>Expériences professionnelles</summary><div class="panel-body" id="experiencesFields"></div></details>
+        <details class="panel"><summary>Formations</summary><div class="panel-body" id="educationFields"></div></details>
+        <details class="panel"><summary>Compétences</summary><div class="panel-body" id="skillsFields"></div></details>
+        <details class="panel"><summary>Engagements associatifs</summary><div class="panel-body" id="engagementsFields"></div></details>
+        <details class="panel"><summary>Langues</summary><div class="panel-body" id="languagesFields"></div></details>
+        <details class="panel"><summary>Certifications</summary><div class="panel-body" id="certificationsFields"></div></details>
+        <details class="panel"><summary>Traduction anglaise</summary><div class="panel-body"><label class="field"><span>Traductions anglaises (JSON)</span><textarea id="translationsFields" style="min-height:360px"></textarea></label></div></details>
+        <details class="panel"><summary>Photo</summary><div class="panel-body"><div class="photo-row"><img id="photoPreview" alt="Aperçu de la photo"><div><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"><button id="removePhoto" type="button">Supprimer la photo</button><p>Redimensionnement automatique à 800 px maximum et compression.</p></div></div></div></details>
+      </div>
+      <aside class="preview-wrap"><h2>Aperçu</h2><iframe id="preview" title="Aperçu du CV"></iframe></aside>
+    </div>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    const DRAFT_KEY='mon-cv-admin-draft';
+    let sourceTemplate='', sourceData=null, data=null;
+    const $=s=>document.querySelector(s);
+    const el=(tag,props={},text)=>{const n=document.createElement(tag);Object.entries(props).forEach(([k,v])=>{if(k==='className')n.className=v;else n[k]=v});if(text!==undefined)n.textContent=text;return n};
+    const field=(labelText,value,full=false)=>{const wrap=el('label',{className:'field'+(full?' full':'')});wrap.append(el('span',{},labelText));const input=el('input');input.value=value??'';wrap.append(input);return {wrap,input}};
+    const textarea=(labelText,value,full=false)=>{const wrap=el('label',{className:'field'+(full?' full':'')});wrap.append(el('span',{},labelText));const input=el('textarea');input.value=value??'';wrap.append(input);return {wrap,input}};
+    const notice=(text)=>{const n=$('#notice');n.textContent=text;n.hidden=false;setTimeout(()=>n.hidden=true,5000)};
+    const clone=o=>JSON.parse(JSON.stringify(o));
+    const escapeClosingScript=s=>JSON.stringify(s).replace(/</g,'\\u003C').replace(/>/g,'\\u003E').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+    function safeImport(raw){
+      if(typeof raw==='string') raw=JSON.parse(raw);
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Le fichier doit contenir un objet JSON.');
+      const required=[['identity','object'],['navigation','array'],['profile','object'],['experiences','object'],['education','object'],['skills','object'],['engagements','object'],['languages','object'],['certifications','object'],['contact','object']];
+      required.forEach(([key,type])=>{
+        const valid=type==='array'?Array.isArray(raw[key]):!!raw[key]&&typeof raw[key]===type;
+        if(!valid)throw Error('Structure JSON invalide : section '+key+'.');
+      });
+      if(!Array.isArray(raw.experiences.items)||!Array.isArray(raw.education.items)||!Array.isArray(raw.skills.items)||!Array.isArray(raw.engagements.items)||!Array.isArray(raw.languages.items)||!Array.isArray(raw.certifications.items))throw Error('Une liste attendue est invalide.');
+      if(!raw.experiences.items.every(x=>x&&typeof x==='object'&&!Array.isArray(x))||!raw.education.items.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw Error('Une expérience ou une formation est invalide.');
+      if(!raw.skills.items.every(x=>typeof x==='string')||!raw.engagements.items.every(x=>typeof x==='string')||!raw.certifications.items.every(x=>typeof x==='string'))throw Error('Une liste textuelle est invalide.');
+      if(!raw.languages.items.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw Error('Une langue est invalide.');
+      if(raw.identity.photo!==undefined && raw.identity.photo!=='' && (typeof raw.identity.photo!=='string'||(!/^data:image\/(?:jpeg|png|webp);base64,/i.test(raw.identity.photo)&&!/^[^<>"\s]+\.(?:jpe?g|png|webp)$/i.test(raw.identity.photo))))throw Error('La photo doit être une image encodée en base64 ou un nom de fichier image.');
+      if(JSON.stringify(raw).length>12*1024*1024)throw Error('Fichier trop volumineux.');
+      return raw
+    }
+
+    function itemActions(container,index,list,rerender){
+      const actions=el('div',{className:'item-actions'});
+      [['↑','monter'],['↓','descendre']].forEach(([txt,type])=>{const b=el('button',{type:'button'},txt);b.title=type;b.addEventListener('click',()=>{const j=type==='monter'?index-1:index+1;if(j>=0&&j<list.length){[list[index],list[j]]=[list[j],list[index]];rerender();scheduleSave()} });actions.append(b)});
+      const remove=el('button',{type:'button',className:'remove'},'Supprimer');remove.addEventListener('click',()=>{list.splice(index,1);rerender();scheduleSave()});actions.append(remove);container.append(actions)
+    }
+    function renderIdentity(){
+      const c=$('#identityFields');c.replaceChildren();
+      [['name','Nom'],['phone','Téléphone'],['email','Email'],['linkedin','LinkedIn'],['location','Localisation']].forEach(([key,label])=>{const f=field(label,data.identity[key]??'');if(key==='linkedin')f.wrap.classList.add('full');f.input.addEventListener('input',()=>{data.identity[key]=f.input.value;scheduleSave()});c.append(f.wrap)});
+    }
+    function renderProfile(){
+      const c=$('#profileFields');c.replaceChildren();
+      const f=textarea('Texte de profil',data.profile.text,true);f.input.addEventListener('input',()=>{data.profile.text=f.input.value;scheduleSave()});c.append(f.wrap);
+    }
+    function rerenderExperiences(){
+      const c=$('#experiencesFields');c.replaceChildren();
+      data.experiences.items.forEach((item,index)=>{
+        const card=el('div',{className:'item'});
+        [['organization','Organisation'],['role','Rôle'],['location','Lieu'],['period','Période']].forEach(([key,label])=>{const f=field(label,item[key]??'',true);f.input.addEventListener('input',()=>{item[key]=f.input.value;scheduleSave()});card.append(f.wrap)});
+        const d=textarea('Détails (une ligne par élément)',(item.details||[]).join('\n'),true);d.input.addEventListener('input',()=>{item.details=d.input.value.split('\n').filter(x=>x.trim());scheduleSave()});card.append(d.wrap);itemActions(card,index,data.experiences.items,rerenderExperiences);c.append(card);
+      });
+      const add=el('button',{type:'button',className:'add'},'+ Ajouter une expérience');add.addEventListener('click',()=>{data.experiences.items.push({organization:'',role:'',location:'',period:'',details:[]});rerenderExperiences();scheduleSave()});c.append(add);
+    }
+    function rerenderEducation(){
+      const c=$('#educationFields');c.replaceChildren();
+      data.education.items.forEach((item,index)=>{
+        const card=el('div',{className:'item'});[['school','Établissement'],['degree','Diplôme'],['honors','Mention'],['period','Période']].forEach(([key,label])=>{const f=field(label,item[key]??'',true);f.input.addEventListener('input',()=>{item[key]=f.input.value;scheduleSave()});card.append(f.wrap)});
+        const d=textarea('Détails',item.details||'',true);d.input.addEventListener('input',()=>{item.details=d.input.value;scheduleSave()});card.append(d.wrap);itemActions(card,index,data.education.items,rerenderEducation);c.append(card);
+      });
+      const add=el('button',{type:'button',className:'add'},'+ Ajouter une formation');add.addEventListener('click',()=>{data.education.items.push({school:'',degree:'',period:'',details:''});rerenderEducation();scheduleSave()});c.append(add);
+    }
+    function rerenderSimpleList(containerId,key,title){
+      const c=$(containerId);c.replaceChildren();
+      data[key].items.forEach((item,index)=>{
+        const card=el('div',{className:'item'});const f=textarea(title,item,true);f.input.addEventListener('input',()=>{data[key].items[index]=f.input.value;scheduleSave()});card.append(f.wrap);itemActions(card,index,data[key].items,()=>rerenderSimpleList(containerId,key,title));c.append(card)
+      });
+      const add=el('button',{type:'button',className:'add'},'+ Ajouter');add.addEventListener('click',()=>{data[key].items.push('');rerenderSimpleList(containerId,key,title);scheduleSave()});c.append(add)
+    }
+    function rerenderLanguages(){
+      const c=$('#languagesFields');c.replaceChildren();data.languages.items.forEach((item,index)=>{
+        const card=el('div',{className:'item'});const grid=el('div',{className:'field-grid'});
+        [['name','Langue'],['level','Niveau']].forEach(([key,label])=>{const f=field(label,item[key]||'');f.input.addEventListener('input',()=>{item[key]=f.input.value;scheduleSave()});grid.append(f.wrap)});card.append(grid);itemActions(card,index,data.languages.items,rerenderLanguages);c.append(card)
+      });
+      const add=el('button',{type:'button',className:'add'},'+ Ajouter une langue');add.addEventListener('click',()=>{data.languages.items.push({name:'',level:''});rerenderLanguages();scheduleSave()});c.append(add)
+    }
+    let saveTimer;
+    function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify(data));refreshPreview();}catch(e){notice('Impossible d’enregistrer le brouillon.')}},250)}
+    function applyDraft(d){renderIdentity();renderProfile();rerenderExperiences();rerenderEducation();rerenderSimpleList('#skillsFields','skills','Compétence');rerenderSimpleList('#engagementsFields','engagements','Engagement');rerenderLanguages();rerenderSimpleList('#certificationsFields','certifications','Certification');const translations=$('#translationsFields');translations.value=JSON.stringify(data.translations?.en||{},null,2);updatePhotoPreview()}
+    function updatePhotoPreview(){const p=$('#photoPreview');if(data.identity.photo){p.src=data.identity.photo}else p.removeAttribute('src')}
+
+    async function loadTemplate(){
+      const response=await fetch('./index.html',{cache:'no-store'});
+      if(!response.ok)throw Error('Impossible de charger index.html');
+      sourceTemplate=await response.text();
+      const doc=new DOMParser().parseFromString(sourceTemplate,'text/html');
+      const script=[...doc.scripts].find(s=>s.id==='cv-data');
+      if(!script)throw Error('Bloc cv-data introuvable');
+      sourceData=safeImport(JSON.parse(script.textContent));
+      const saved=localStorage.getItem(DRAFT_KEY);
+      data=saved?safeImport(JSON.parse(saved)):clone(sourceData);
+      applyDraft(data);refreshPreview();
+    }
+    function refreshPreview(){
+      if(!sourceTemplate) return;
+      const json=escapeClosingScript(data);
+      const withDraft=sourceTemplate.replace(/<script\s+type="application\/json"\s+id="cv-data">[\s\S]*?<\/script>/i,
+        '<script type="application/json" id="cv-data">'+json+'<'+'/script>');
+      const base=new URL('.',location.href).href;
+      const withBase=withDraft.replace(/<head([^>]*)>/i,(match,attrs)=>'<head'+attrs+'><base href="'+base+'">');
+      $('#preview').srcdoc=withBase;
+    }
+    function download(contents,name,type){
+      const blob=new Blob([contents],{type});const url=URL.createObjectURL(blob);const a=el('a',{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+    }
+    function publishedIndex(){
+      if(!sourceTemplate)throw Error('Template non chargé');
+      const replacement='<script type="application/json" id="cv-data">'+escapeClosingScript(data)+'<'+'/script>';
+      if(!/<script\s+type="application\/json"\s+id="cv-data">[\s\S]*?<\/script>/i.test(sourceTemplate))throw Error('Bloc cv-data introuvable dans le template');
+      return sourceTemplate.replace(/<script\s+type="application\/json"\s+id="cv-data">[\s\S]*?<\/script>/i,replacement);
+    }
+    $('#resetDraft').addEventListener('click',()=>{if(confirm('Restaurer les données d’origine du CV ?')){data=clone(sourceData);localStorage.removeItem(DRAFT_KEY);applyDraft(data);refreshPreview();notice('Données d’origine restaurées.')}});
+    $('#exportJson').addEventListener('click',()=>download(JSON.stringify(data,null,2),'cv-data.json','application/json'));
+    $('#importJson').addEventListener('change',async e=>{
+      const file=e.target.files[0];if(!file)return;
+      try{const imported=safeImport(JSON.parse(await file.text()));data=imported;localStorage.setItem(DRAFT_KEY,JSON.stringify(data));applyDraft(data);refreshPreview();notice('JSON importé.')}catch(err){notice('Import refusé : '+err.message)}finally{e.target.value=''}
+    });
+    $('#previewBtn').addEventListener('click',()=>{scheduleSave();refreshPreview();notice('Aperçu actualisé.')});
+    $('#publishBtn').addEventListener('click',()=>{try{download(publishedIndex(),'index.html','text/html');notice('index.html généré. Remplacez le fichier racine par celui téléchargé.')}catch(e){notice(e.message)}});
+    $('#translationsFields').addEventListener('input',e=>{
+      try{const translations=JSON.parse(e.target.value);data.translations=data.translations||{};data.translations.en=translations;scheduleSave();e.target.setAttribute('aria-invalid','false')}catch(err){e.target.setAttribute('aria-invalid','true')}
+    });
+    $('#photoInput').addEventListener('change',e=>{
+      const file=e.target.files[0];if(!file)return;
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notice('Format image non pris en charge.');return}
+      const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=800,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);data.identity.photo=canvas.toDataURL('image/jpeg',.78);updatePhotoPreview();scheduleSave();notice('Photo redimensionnée et compressée.')} ;img.src=reader.result};reader.readAsDataURL(file);
+    });
+    $('#removePhoto').addEventListener('click',()=>{delete data.identity.photo;updatePhotoPreview();scheduleSave();refreshPreview();notice('Photo supprimée.')});
+    loadTemplate().catch(e=>notice('Erreur : '+e.message));
+  })();
+  </script>
+</body>
+</html>
